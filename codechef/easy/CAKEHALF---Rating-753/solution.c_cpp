@@ -1,0 +1,29 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--)
+    {
+        int a,b;
+        cin>>a>>b;
+        int n=0;
+        
+        while(a!=b)
+        {
+            if(a>b)
+            {
+              n+=ceil(a/2.0);
+              a=a/2;
+            }
+            else if(b>a)
+            {
+                n+=ceil(b/2.0);
+                b=b/2;
+            }
+            
+        }
+        cout<<n<<endl;
+    }
+}
