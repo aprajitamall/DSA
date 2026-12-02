@@ -71,7 +71,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T14:47:32.221Z  
+**Submitted:** 2026-12-02T14:48:52.206Z  
 
 ```c_cpp
 #include <iostream>
@@ -103,7 +103,7 @@ void solve() {
     
     vector<int> ans(n + 1, 0);
     
-    for (int h = n; h >= 1; --h) {
+    for (int h = 1; h <= n; ++h) {
         while (L.size() > R.size() + 1) {
             R.push_front(L.back());
             L.pop_back();
@@ -113,9 +113,9 @@ void solve() {
             R.pop_front();
         }
         
-        int k = n - h;
+        int m = n - h + 1;
         int cand1 = L.back();
-        int cand2 = (k % 2 == 1 && !R.empty()) ? R.front() : -1;
+        int cand2 = (m % 2 == 0 && !R.empty()) ? R.front() : -1;
         
         if (pos[h] != 0) {
             if (pos[h] == cand1) {
