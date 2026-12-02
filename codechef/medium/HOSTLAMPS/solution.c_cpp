@@ -1,0 +1,43 @@
+#include <iostream>
+#include <vector>
+#include <numeric>
+
+using namespace std;
+
+void solve() {
+    int n;
+    if (!(cin >> n)) return;
+    
+   
+    vector<int> lamps(n + 1, 0);
+    
+    for (int k = 1; k <= n; ++k) {
+    
+        for (int j = k; j <= n; j += k) {
+            lamps[j] ^= 1;
+        }
+        
+       
+        if (lamps[k] == 1 && k + 1 <= n) {
+            lamps[k + 1] ^= 1;
+        }
+    }
+    
+   
+    int on_count = accumulate(lamps.begin(), lamps.end(), 0);
+    cout << on_count << "\n";
+}
+
+int main() {
+    
+    
+    int t;
+    if (cin >> t) {
+        while (t--) {
+            solve();
+        }
+    }
+    
+    return 0;
+}
+
