@@ -1,0 +1,14 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int x,p,m;
+    cin>>x>>p>>m;
+    if(x>=5&&(x-1)*p<=m)
+    cout<<"yes\n";
+    else if(x*p<=m)
+    cout<<"yes\n";
+    else
+    cout<<"no\n";
+    
+}
