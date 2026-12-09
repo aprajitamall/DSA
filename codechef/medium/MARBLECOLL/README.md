@@ -56,7 +56,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T14:39:18.558Z  
+**Submitted:** 2026-12-09T14:43:20.853Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -65,7 +65,19 @@ void solve()
 {
     int n;
     cin>>n;
-    
+   vector<int>a(n);
+   int min_a=101;
+   for(int i=0;i<n;i++)
+   {
+       cin>>a[i];
+       min_a=min(min_a,a[i]);
+   }
+   int total_cost=0;
+   for(int i=0;i<n;i++)
+   {
+       total_cost+=min(a[i],2*min_a);
+   }
+   cout<<total_cost<<endl;
 }
 int main()
 {
