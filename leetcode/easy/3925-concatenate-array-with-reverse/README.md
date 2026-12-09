@@ -1,0 +1,80 @@
+# Concatenate Array With Reverse
+
+![Difficulty](https://img.shields.io/badge/Difficulty-Easy-green)
+
+## Problem
+
+You are given an integer array `nums` of length `n`.
+
+Construct a new array `ans` of length `2 * n` such that the first `n` elements are the same as `nums`, and the next `n` elements are the elements of `nums` in reverse order.
+
+Formally, for `0 <= i <= n - 1`:
+
+- ans[i] = nums[i]
+- ans[i + n] = nums[n - i - 1]
+
+Return an integer array `ans`.
+
+ 
+
+Original
+C++
+ **Example 1:** 
+
+ **Input:**  nums = [1,2,3]
+
+ **Output:**  [1,2,3,3,2,1]
+
+ **Explanation:** 
+
+The first `n` elements of `ans` are the same as `nums`.
+
+For the next `n = 3` elements, each element is taken from `nums` in reverse order:
+
+- ans[3] = nums[2] = 3
+- ans[4] = nums[1] = 2
+- ans[5] = nums[0] = 1
+
+Thus, `ans = [1, 2, 3, 3, 2, 1]`.
+
+ **Example 2:** 
+
+ **Input:**  nums = [1]
+
+ **Output:**  [1,1]
+
+ **Explanation:** 
+
+The array remains the same when reversed. Thus, `ans = [1, 1]`.
+
+ 
+
+ **Constraints:** 
+
+- 1 <= nums.length <= 100
+- 1 <= nums[i] <= 100
+
+## Solution
+
+**Language:** C++  
+**Runtime:** 4 ms (beats 13.83%)  
+**Memory:** 30.6 MB (beats 49.84%)  
+**Submitted:** 2026-12-09T08:28:37.869Z  
+
+```cpp
+class Solution {
+public:
+    vector<int> concatWithReverse(vector<int>& nums) {
+        int n=nums.size();
+        vector<int>ans=nums;
+        vector<int>a=nums;
+        reverse(a.begin(),a.end());
+        ans.insert(ans.end(),a.begin(),a.end());
+        return ans;
+    }
+};
+```
+
+---
+
+[View on LeetCode](https://leetcode.com/problems/concatenate-array-with-reverse/)
