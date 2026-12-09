@@ -1,0 +1,14 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int f,c,g;
+    cin>>f>>c>>g;
+    if(f<c*g)
+    cout<<"A";
+    else if(f>c*g)
+    cout<<"B";
+    else
+     cout<<"Equal";
+    
+}
