@@ -4,7 +4,19 @@ void solve()
 {
     int n;
     cin>>n;
-    
+   vector<int>a(n);
+   int min_a=101;
+   for(int i=0;i<n;i++)
+   {
+       cin>>a[i];
+       min_a=min(min_a,a[i]);
+   }
+   int total_cost=0;
+   for(int i=0;i<n;i++)
+   {
+       total_cost+=min(a[i],2*min_a);
+   }
+   cout<<total_cost<<endl;
 }
 int main()
 {
