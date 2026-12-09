@@ -13,7 +13,7 @@ void solve()
         sort(cust.begin(),cust.end());
         for(int i=0;i<n;i++)
         {
-            cout<<cust[i].second<<(i==n-1)?"":" ";
+            cout<<cust[i].second<<(i==n-1?"":" ");
         }
         cout<<"\n";
 }
