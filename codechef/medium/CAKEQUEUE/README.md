@@ -64,7 +64,7 @@ So the customers leave in the order $2, 4, 1, 3$.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T14:50:25.188Z  
+**Submitted:** 2026-12-09T14:51:01.658Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -82,7 +82,7 @@ void solve()
         sort(cust.begin(),cust.end());
         for(int i=0;i<n;i++)
         {
-            cout<<cust[i].second<<(i==n-1)?"":" ";
+            cout<<cust[i].second<<(i==n-1?"":" ");
         }
         cout<<"\n";
 }
