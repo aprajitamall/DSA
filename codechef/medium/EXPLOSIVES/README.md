@@ -67,7 +67,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T14:56:49.321Z  
+**Submitted:** 2026-12-09T14:58:02.060Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -86,8 +86,8 @@ void solve()
     {
         cin>>b[i];
     }
-    sort(a.begin(),a.end());
-    sort(b.begin(),b.end());
+    sort(a.rbegin(),a.rend());
+    sort(b.rbegin(),b.rend());
     auto can = [&](int k) -> bool {
         long long total_power = 0;
         for (int i = 0; i < k; ++i) {
@@ -100,7 +100,7 @@ void solve()
         for (int i = 0; i < k; ++i) {
             long long destroyed_by_others = total_power - b[i];
             if (destroyed_by_others >= n) return true;
-            // The largest remaining coordinate is at index destroyed_by_others (0-based)
+            
             if (b[i] >= a[destroyed_by_others]) {
                 return true;
             }
@@ -113,8 +113,6 @@ void solve()
         int mid = low + (high - low) / 2;
         if (can(mid)) {
             ans = mid;
-            if (can(mid)) {
-            ans = mid;
             high = mid - 1;
         } else {
             low = mid + 1;
@@ -123,7 +121,7 @@ void solve()
     
     cout << ans << "\n";
 }
-}
+
 int main(){
     int t;
     cin>>t;
