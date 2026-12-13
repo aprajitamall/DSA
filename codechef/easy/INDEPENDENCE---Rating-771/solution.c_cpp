@@ -1,0 +1,18 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--)
+    {
+        int a,b,c;
+        cin>>a>>b>>c;
+        int mxx=max({a,b,c});
+        int total=a+b+c;
+        if(mxx<=total-mxx+1)
+        cout<<"yes\n";
+        else 
+        cout<<"no\n";
+    }
+}
