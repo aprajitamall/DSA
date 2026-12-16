@@ -40,27 +40,27 @@ Output: 4
 ## Solution
 
 **Language:** C++  
-**Runtime:** 84 ms (beats 5.13%)  
-**Memory:** 73.7 MB (beats 16.45%)  
-**Submitted:** 2026-12-16T10:38:14.425Z  
+**Runtime:** 39 ms (beats 54.62%)  
+**Memory:** 72.3 MB (beats 58.94%)  
+**Submitted:** 2026-12-16T10:39:31.512Z  
 
 ```cpp
 class Solution {
 public:
     int findKthLargest(vector<int>& nums, int k) {
-       sort(nums.rbegin(),nums.rend());
-       return nums[k-1];
+    //    sort(nums.rbegin(),nums.rend());
+    //    return nums[k-1];
 
-    // priority_queue<int,vector<int>,greater<int>>minHeap;
-    // for(int num:nums)
-    // {
-    //     minHeap.push(num);
-    //     if(minHeap.size()>k)
-    //     {
-    //         minHeap.pop();
-    //     }
-    // }
-    // return minHeap.top();
+    priority_queue<int,vector<int>,greater<int>>minHeap;
+    for(int num:nums)
+    {
+        minHeap.push(num);
+        if(minHeap.size()>k)
+        {
+            minHeap.pop();
+        }
+    }
+    return minHeap.top();
 
     }
 };
